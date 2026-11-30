@@ -158,7 +158,7 @@ func build_tier_list_save_data() -> TierListData:
 		for card in tier_category.card_grid.get_cards() as Array[Card]:
 			var card_data = CardData.new()
 			card_data.name = card.card_label.text
-			set_card_texture_bytes(card_data, card.card_texture_rect.texture.get_image())
+			set_card_texture_bytes(card_data, card.card_texture_rect.texture)
 			tier_category_data.cards.append(card_data)
 		save_data.categories.append(tier_category_data)
 	return save_data
@@ -169,8 +169,7 @@ func build_card_bench_save_data() -> CardBenchData:
 	for card in card_bench.get_cards() as Array[Card]:
 		var card_data := CardData.new()
 		card_data.name = card.card_label.text
-		if card.card_texture_rect.texture:
-			set_card_texture_bytes(card_data, card.card_texture_rect.texture.get_image())
+		set_card_texture_bytes(card_data, card.card_texture_rect.texture)
 		save_data.cards.append(card_data)
 	return save_data
 
@@ -215,8 +214,10 @@ func clear_scene() -> void:
 	card_bench.clear_bench()
 
 
-func set_card_texture_bytes(card_data: CardData, image: Image) -> void:
-	card_data.texture_bytes = image.save_png_to_buffer()
+func set_card_texture_bytes(card_data: CardData, texture: Texture2D) -> void:
+	if not texture:
+		return
+	card_data.texture_bytes = texture.get_image().save_png_to_buffer()
 
 
 func get_card_texture(card_data: CardData) -> ImageTexture:
