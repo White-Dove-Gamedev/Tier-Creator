@@ -35,6 +35,7 @@ func set_self() -> void:
 	columns = int(card_amount)
 	custom_minimum_size = Vector2(card_amount * Utils.MIN_SIZE_X, -1.0)
 
+
 func get_cards() -> Array[Card]:
 	var cards: Array[Card]
 	for drop_node in get_children() as Array[DropNode]:

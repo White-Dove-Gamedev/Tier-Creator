@@ -342,6 +342,8 @@ func _on_remove_button_pressed(tier_category: TierCategory) -> void:
 	if tier_list.tiers_v_box_container.get_child_count() == 1:
 		push_warning("Only one category left")
 		return
+	for child in tier_category.card_grid.get_cards() as Array[Card]:
+		child.reparent(card_bench.get_children().back())
 	tier_category.queue_free()
 	close_category_settings_window()
 
