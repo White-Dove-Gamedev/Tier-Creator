@@ -93,14 +93,31 @@ func set_screenshot_texture_button() -> void:
 
 func capture_screenshot(node: Control) -> Image:
 	var sub_viewport := SubViewport.new()
+	hide_empty_drop_nodes(node)
+	await get_tree().process_frame
 	sub_viewport.size = node.size - Vector2(Utils.MIN_SIZE_X, 0.0)
 	sub_viewport.render_target_update_mode = SubViewport.UPDATE_ALWAYS
 	add_child(sub_viewport)
 	sub_viewport.add_child(node.duplicate(DUPLICATE_SIGNALS))
 	await RenderingServer.frame_post_draw
 	var img := sub_viewport.get_texture().get_image()
+	show_empty_drop_nodes(node)
 	sub_viewport.queue_free()
 	return img
+
+
+func hide_empty_drop_nodes(node: Control) -> void:
+	var state := DropComponent.State
+	for child in node.find_children("", "DropNode", true, false) as Array[DropNode]:
+		if child.visible == true and child.drop_component.state == state.UNOCCUPIED:
+			child.hide()
+
+
+func show_empty_drop_nodes(node: Control) -> void:
+	var state := DropComponent.State
+	for child in node.find_children("", "DropNode", true, false) as Array[DropNode]:
+		if child.visible == false and child.drop_component.state == state.UNOCCUPIED:
+			child.show()
 
 
 func _on_screenshot_texture_button_pressed() -> void:
