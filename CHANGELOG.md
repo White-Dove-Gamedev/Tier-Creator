@@ -4,6 +4,18 @@ All changes to this project will be documented in this file.
 
 This project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
+### [1.0.1]
+
+### Changed
+
+Cards moving to the Card bench instead of getting deleted when a category gets removed.
+
+### Fixed
+
+Crash when saving a template where cards have no textures, AGAIN.
+
+Unoccupied DropNodes being visible in the screenshot.
+
 ### [1.0.0]
 
 ### Added
